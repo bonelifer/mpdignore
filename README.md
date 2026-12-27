@@ -10,6 +10,8 @@
 
 MPDIGNORE is a set of scripts designed to enhance the functionality of Music Player Daemon (MPD) by providing features such as ignoring specific tracks, skipping tracks, and managing playlists effectively.
 
+Part of [MPD Music Tools](https://github.com/bonelifer/mpd-music-tools), a list of related tools for MPD, myMPD and music libraries.
+
 ## Overview
 
 MPDIGNORE consists of two main scripts:
