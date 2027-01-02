@@ -110,13 +110,17 @@ def process_tracks() -> None:
         mpdignore_path = os.path.join(album_folder, '.mpdignore')
 
         existing = set()
+        separator = ''
         if os.path.isfile(mpdignore_path):
             with open(mpdignore_path, 'r') as existing_file:
-                existing = {line.strip() for line in existing_file}
+                for line in existing_file:
+                    existing.add(line.strip())
+                    # A manually edited file may lack its final newline.
+                    separator = '' if line.endswith('\n') else '\n'
 
         if track not in existing:
             with open(mpdignore_path, 'a') as mpdignore_file:
-                mpdignore_file.write(track + '\n')
+                mpdignore_file.write(separator + track + '\n')
 
     open(MPDIGNORE_FILE, 'w').close()
 
